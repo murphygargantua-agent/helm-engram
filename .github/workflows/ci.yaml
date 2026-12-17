@@ -34,7 +34,8 @@ jobs:
       - name: Install helm-unittest plugin
         run: |
           curl -s https://api.github.com/repos/helm-unittest/helm-unittest/releases/latest \
-            | grep "browser_download_url.*linux-amd64.tgz" \
+            | grep "browser_download_url.*linux-amd64" \
+            | grep "\.tgz" \
             | cut -d\" -f4 \
             | xargs curl -sL \
             | tar xz -C ~/.local/share/helm/plugins/
