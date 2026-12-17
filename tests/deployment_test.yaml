@@ -1,0 +1,52 @@
+suite: deployment template
+templates:
+  - deployment.yaml
+set:
+  media.storageClass: standard
+tests:
+  - it: should render a deployment with correct image and port
+    documentIndex: 0
+    asserts:
+      - equal:
+          path: metadata.name
+          value: RELEASE-NAME-engram
+      - equal:
+          path: kind
+          value: Deployment
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: nite07/engram:latest
+      - equal:
+          path: spec.template.spec.containers[0].ports[0].containerPort
+          value: 8080
+      - equal:
+          path: spec.template.spec.containers[0].env[0].name
+          value: DB_DRIVER
+      - equal:
+          path: spec.template.spec.containers[0].env[1].name
+          value: DB_DSN
+
+  - it: should mount the media volume
+    documentIndex: 0
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].volumeMounts[0].mountPath
+          value: /data/media
+      - equal:
+          path: spec.template.spec.volumes[0].persistentVolumeClaim.claimName
+          value: RELEASE-NAME-engram-media
+
+  - it: should set env from secret
+    documentIndex: 0
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].env[2].name
+          value: BASE_URL
+      - equal:
+          path: spec.template.spec.containers[0].env[3].valueFrom.secretKeyRef.name
+          value: RELEASE-NAME-engram-secrets
+
+  - it: should create a PVC when storageClass is set
+    asserts:
+      - hasDocuments:
+          count: 2

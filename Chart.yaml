@@ -1,0 +1,17 @@
+apiVersion: v2
+name: engram
+description: Self-hosted spaced repetition flashcard service with FSRS v6 scheduling, Anki .apkg compatibility, and native MCP server support.
+type: application
+version: 0.1.0
+appVersion: 0.1.0
+keywords:
+  - srs
+  - flashcards
+  - spaced-repetition
+  - anki
+  - mcp
+maintainers:
+  - name: murphygargantua-agent
+    email: murphygargantua@agentmail.to
+icon: https://engram.nite07.com/favicon.ico
+license: AGPL-3.0

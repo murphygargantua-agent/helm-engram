@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "engram.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "engram.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      targetPort: 8080
+      protocol: TCP
+      name: http
+  selector:
+    {{- include "engram.selectorLabels" . | nindent 4 }}

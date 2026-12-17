@@ -1,0 +1,73 @@
+replicaCount: 1
+
+image:
+  repository: nite07/engram
+  pullPolicy: IfNotPresent
+  tag: latest
+
+imagePullSecrets: []
+
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+podSecurityContext: {}
+securityContext: {}
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  tls: []
+  hosts: []
+
+secret:
+  # Secret to store the SENSITIVE values. If unset, a secret is auto-generated
+  # (SESSION_SECRET / ENCRYPTION_KEY are randomised on first install).
+  existing: ""
+
+db:
+  # PostgreSQL is required for production. SQLite is available for single-user
+  # setups (DB_DRIVER=sqlite, DB_DSN points at a local path).
+  driver: postgres
+  dsn: "postgres://engram:engram@db:5432/engram?sslmode=disable"
+  user: engram
+  password: engram
+  database: engram
+  sslmode: disable
+
+sessionSecret: ""
+encryptionKey: ""
+
+base:
+  # Public base URL, used for email links and OIDC redirects.
+  baseUrl: "https://engram.example.com"
+
+media:
+  storageClass: ""
+  size: 1Gi
+  mountPath: /data/media
+
+resources: {}
+
+env:
+  # Additional environment variables. See .env.example in the Engram repo:
+  # https://github.com/bestnite/engram/blob/main/.env.example
+  AUTO_MIGRATE: "1"
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}

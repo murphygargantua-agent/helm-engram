@@ -1,0 +1,8 @@
+suite: ingress template
+templates:
+  - ingress.yaml
+tests:
+  - it: should not create an ingress by default
+    asserts:
+      - hasDocuments:
+          count: 0
